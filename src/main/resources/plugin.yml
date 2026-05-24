@@ -1,0 +1,24 @@
+name: HeroHearts
+version: '${project.version}'
+main: com.herohearts.HeroHeartsPlugin
+# 1.17 = minimum declared API; runs on Paper/Spigot 1.17 through 1.21.x
+api-version: '1.17'
+description: Hardcore-style heart/lives system for Paper servers
+authors: [ HeroHearts ]
+
+soft-depend:
+  - Multiverse-Core
+
+commands:
+  hearts:
+    description: Main HeroHearts command
+    usage: /hearts <subcommand>
+    permission: herohearts.admin
+
+permissions:
+  herohearts.admin:
+    description: Full access to all /hearts commands
+    default: op
+  herohearts.bypass:
+    description: Bypass elimination world restrictions
+    default: false

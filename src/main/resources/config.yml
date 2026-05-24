@@ -1,0 +1,37 @@
+# ─────────────────────────────────────────────
+#  HeroHearts  –  config.yml
+# ─────────────────────────────────────────────
+
+# Starting hearts for new / reset players
+starting-hearts: 5
+
+# The world players survive in (must match exact world folder name)
+game-world: world
+
+# The safe lobby world players are sent to on elimination
+lobby-world: world_lobby
+
+# Spawn point inside the lobby world (leave null to use world spawn)
+lobby-spawn:
+  x: 0.5
+  y: 64.0
+  z: 0.5
+  yaw: 0.0
+  pitch: 0.0
+
+# ─── Command Hooks ────────────────────────────
+# Placeholders: %player%, %hearts%, %world%
+# Commands run as CONSOLE.
+
+# Fired every time a player loses one heart (but is NOT eliminated yet)
+onHeartLoss:
+  - "say %player% lost a heart! They now have %hearts% hearts remaining."
+
+# Fired on every death (including the final one)
+onDeath: []
+
+# Fired when a player reaches 0 hearts and is permanently eliminated
+onElimination:
+  - "broadcast &c%player% &7has been eliminated from &e%world%&7!"
+  - "title %player% title {\"text\":\"ELIMINATED\",\"color\":\"red\",\"bold\":true}"
+  - "title %player% subtitle {\"text\":\"You have been removed from the game.\",\"color\":\"gray\"}"
